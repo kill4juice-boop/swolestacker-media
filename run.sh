@@ -18,6 +18,10 @@ curl -sSfL -o /home/claude/fonts/GreatVibes.ttf "$G/greatvibes/GreatVibes-Regula
 K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 curl -sSfL -o tts/kokoro.onnx "$K/kokoro-v1.0.onnx"
 curl -sSfL -o tts/voices.bin "$K/voices-v1.0.bin"
+cat > /tmp/ds.json <<'JSON'
+["Dear Santa. All I want for Christmas is a back like this.", "Wide lats.", "Capped rear delts.", "Traps so big I lose my neck.", "Lower traps that actually switch on.", "And a teres major. Yes, that's a real muscle.", "But mostly... my first pull-up.", "Santa said no.", "So I made a thirty-day plan instead. It's in my bio. Send this to whoever's buying your presents."]
+JSON
+python3 tts/tts.py bm_george en-gb /home/claude/tts/ds "$(cat /tmp/ds.json)"
 cd b3d
 mkdir -p frames
 export STYLE=gold DEF=atlas

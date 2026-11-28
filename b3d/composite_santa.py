@@ -14,19 +14,38 @@ _src = open(os.path.join(HERE, "composite3.py")).read()
 exec(_src[_src.index("def fit("):_src.index("def frame(fi):")], globals())
 exec(_src[_src.index("def boom("):_src.index("def beat2(")], globals())
 
-# ---------------- timeline ----------------
+# ---------------- voiceover-driven timeline ----------------
+SAY = ["Dear Santa, all I want for Christmas is a back like this.", "Wide lats.", "Capped rear delts.",
+       "Traps so big I lose my neck.", "Lower traps that actually switch on.", "And a teres major. Yes, that's a real muscle.",
+       "But mostly... my first pull-up.", "Santa said no.",
+       "So I made a 30-day plan instead. It's in my bio. Send this to whoever's buying your presents."]
+clips = [sf.read(f"/home/claude/tts/ds_{i}.wav")[0] for i in range(len(SAY))]
+DURS = [len(c) / SR for c in clips]
+GAPS = [0.2, 0.12, 0.12, 0.12, 0.12, 0.25, 0.45, 0.35, 0.0]
+STARTS = []; _t = 0.1
+for d_, g_ in zip(DURS, GAPS): STARTS.append(_t); _t += d_ + g_
 WISHES = [("lat", "WIDE LATS", ("latL", "latR")),
           ("delt", "CAPPED REAR DELTS", ("deltL", "deltR")),
-          ("traps", "THICK UPPER TRAPS", ("trapallL", "trapallR")),
-          ("lowtrap", "LOWER TRAPS THAT ACTUALLY WORK", ("lowtrapL", "lowtrapR")),
-          ("teres", "A TERES MAJOR (LOOK IT UP)", ("teresL", "teresR"))]
-T_PANEL = 1.15
-T_W0, DW = 1.55, 1.45                       # first wish, gap between wishes
-T_PULL = T_W0 + DW * len(WISHES)            # "and my first pull-up"
-T_NO = T_PULL + 2.9                         # "Santa said no."
-T_PLAN = T_NO + 1.5                         # twist: the plan
-TOTAL = T_PLAN + 3.6
+          ("traps", "TRAPS SO BIG I LOSE MY NECK", ("trapallL", "trapallR")),
+          ("lowtrap", "LOWER TRAPS THAT SWITCH ON", ("lowtrapL", "lowtrapR")),
+          ("teres", "A TERES MAJOR (IT'S REAL)", ("teresL", "teresR"))]
+T_WISH = STARTS[1:6] + [STARTS[6]]          # wish i runs T_WISH[i] .. T_WISH[i+1]
+T_W0 = T_WISH[0]
+T_PANEL = T_W0 - 0.35
+T_PULL = STARTS[6] - 0.05                   # "but mostly... my first pull-up"
+T_TOP = STARTS[6] + 1.45                    # chin clears the bar on "pull-up"
+T_NO = STARTS[7] - 0.08                     # "Santa said no."
+T_PLAN = STARTS[8] - 0.1                    # twist: the plan
+T_SEND = STARTS[8] + 3.35                   # "send this to..."
+TOTAL = STARTS[8] + DURS[8] + 0.75
 NF = int(TOTAL * FPS)
+CAPTIONED = (0, 6, 8)                        # wish lines are captioned by the list itself
+STROBE = ["lat", "delt", "traps", "lowtrap", "teres"]
+
+def wish_at(t):
+    for i in range(len(WISHES)):
+        if T_WISH[i] <= t < T_WISH[i + 1]: return i, t - T_WISH[i]
+    return None, 0.0
 
 META = json.load(open(f"{FR}/Q_meta.json"))
 yy, xx = np.mgrid[0:H, 0:W]
@@ -46,13 +65,15 @@ def load(path):
 PULL = [0] * 6 + list(range(25)) + [24] * 10 + list(range(24, -1, -1))
 def shot(t):
     """returns (image path, zoom extra, wish index or None)"""
-    if t < T_W0: return f"{FR}/Q_idle_0.jpg", 0.10 * (1 - ease_out(t / 0.5)), None
+    if t < T_W0:                                       # hook: every muscle flashes on, fast
+        nm = STROBE[int(t / 0.3) % len(STROBE)]
+        return f"{FR}/Q_{nm}_8.jpg", 0.10 * (1 - ease_out(t / 0.5)), None
     if t < T_PULL:
-        i = min(len(WISHES) - 1, int((t - T_W0) / DW)); lt = t - (T_W0 + i * DW)
+        i, lt = wish_at(t)
         k = max(1, min(8, 1 + int(lt * FPS)))
         return f"{FR}/Q_{WISHES[i][0]}_{k}.jpg", 0.05 * (1 - ease_out(lt / 0.25)), i
-    if t < T_NO:                                       # one clean rep, chin over the bar, hold
-        lt = t - T_PULL; k = min(24, int(lt * FPS * 0.95))
+    if t < T_NO:                                       # one slow rep, chin over the bar on "pull-up", hold
+        lt = t - T_PULL; k = int(24 * clamp((lt - 0.25) / (T_TOP - T_PULL - 0.25)))
         return f"{FR}/A_pull_{k:02d}.jpg", 0.12 * (1 - ease_out(lt / 0.4)), None
     if t < T_PLAN:                                     # dropped back to a dead hang
         return f"{FR}/A_pull_00.jpg", 0.0, None
@@ -98,7 +119,7 @@ def snow(im, t, boost=1.0):
         im.paste(WHITE.resize(f.size), (int(x - f.width / 2), int(y - f.height / 2)), a)
 
 # ---------------- letter panel ----------------
-PX0, PX1, PY0 = 120, 960, 1120
+PX0, PX1, PY0 = 80, 1000, 1120
 LH = 88
 PY1 = PY0 + 40 + LH * len(WISHES)
 def panel(im, t):
@@ -113,7 +134,7 @@ def panel(im, t):
     d = ImageDraw.Draw(im)
     for i, (_, text, _) in enumerate(WISHES):
         cy = PY0 + dy + 40 + LH * i + LH / 2 - 6
-        tw = t - (T_W0 + i * DW)
+        tw = t - T_WISH[i]
         # empty box for every line, ticked when the wish lands
         bx = PX0 + 44
         box = [bx, cy - 24, bx + 48, cy + 24]
@@ -126,8 +147,8 @@ def panel(im, t):
             if ta > 0.5:
                 q = (p1[0] + (p2[0] - p1[0]) * (ta - 0.5) * 2, p1[1] + (p2[1] - p1[1]) * (ta - 0.5) * 2)
                 d.line([p1, q], fill=(255, 214, 110), width=8)
-            mk = fit(text, SANS_B, 46, PX1 - PX0 - 150, 2)
-            cur = tw < DW
+            mk = fit(text, SANS_B, 44, PX1 - PX0 - 140, 1)
+            cur = tw < T_WISH[i + 1] - T_WISH[i]
             paste_text(im, mk, bx + 84 + mk.width / 2, cy + 2, alpha=a, reveal=ease_out(tw / 0.4),
                        color=None if cur else CREAM, shimmer=(tw - 0.2) / 0.9 if cur else None, glow=cur)
         else:
@@ -150,22 +171,24 @@ def header(im, t):
                shimmer=(t - 0.8) / 1.4)
     paste_text(im, fit("ALL I WANT FOR CHRISTMAS IS...", SANS_B, 46, 900, 6), W / 2, 395,
                alpha=a * ease_out((t - 0.45) / 0.25), color=CREAM, glow=False)
+    sub = t - (STARTS[0] + 2.2)                        # "...a back like this"
+    if t < T_W0 and sub > 0:
+        pill(im, "A BACK LIKE THIS", 500, ease_back(sub / 0.25), size=44)
 
 def frame(fi):
     t = fi / FPS
     im, mp, wi = plate(t)
     im = Image.fromarray(np.clip(np.asarray(im).astype(np.float32) * MUL, 0, 255).astype(np.uint8))
-    if t < T_NO + 0.0 or t >= T_PLAN:
-        pass
     header(im, t)
     if wi is not None:
-        rings(im, [mp(k) for k in WISHES[wi][2]], t - (T_W0 + wi * DW))
+        rings(im, [mp(k) for k in WISHES[wi][2]], t - T_WISH[wi])
     panel(im, t)
     if T_PULL <= t < T_NO:
         lt = t - T_PULL
-        title(im, lt, "AND...", "MY FIRST PULL-UP", y=250, bigsize=124)
-        if 0.9 < lt < 1.0:
-            im = Image.blend(im, Image.new("RGB", im.size, (255, 244, 214)), 0.45 * (1 - (lt - 0.9) / 0.1))
+        title(im, lt, "BUT MOSTLY...", "MY FIRST PULL-UP", y=250, bigsize=124)
+        ft = t - T_TOP
+        if 0 < ft < 0.1:
+            im = Image.blend(im, Image.new("RGB", im.size, (255, 244, 214)), 0.45 * (1 - ft / 0.1))
     elif T_NO <= t < T_PLAN:
         lt = t - T_NO
         g = np.asarray(im).astype(np.float32); lum = g.mean(-1, keepdims=True)
@@ -176,13 +199,18 @@ def frame(fi):
     elif t >= T_PLAN:
         lt = t - T_PLAN
         title(im, lt, "SO I MADE A", "30-DAY PULL-UP PLAN", y=250, bigsize=110)
-        button(im, lt - 0.45, "LINK IN BIO", 500)
-        pill(im, "SEND THIS TO WHOEVER'S BUYING YOUR PRESENTS", 640, ease_out((lt - 1.1) / 0.35), size=30, txt=CREAM)
+        button(im, t - (STARTS[8] + 2.2), "LINK IN BIO", 500)
+        sa = ease_back((t - T_SEND) / 0.3)
+        if sa > 0:
+            pill(im, "SEND THIS TO WHOEVER'S", 1380, sa, size=48, fill=GOLD, txt=(25, 18, 8))
+            pill(im, "BUYING YOUR PRESENTS", 1490, sa, size=48, fill=GOLD, txt=(25, 18, 8))
+    for s_ in CAPTIONED:
+        caption(im, s_, t)
     if wi is not None:
-        lt = t - (T_W0 + wi * DW)
+        lt = t - T_WISH[wi]
         if lt < 0.07: im = Image.blend(im, Image.new("RGB", im.size, (255, 240, 210)), 0.22 * (1 - lt / 0.07))
     if not (T_NO <= t < T_PLAN):
-        snow(im, t, 1.0 if t < T_PULL + 0.9 else 1.6)
+        snow(im, t, 1.0 if t < T_TOP else 1.6)
     return im
 
 # ---------------- audio: trap 'Jingle Bells' (public-domain melody, 1857) ----------------
@@ -252,16 +280,24 @@ def ding():
 
 def mix():
     n = int(TOTAL * SR)
+    vo = np.zeros(n)
+    for st, c in zip(STARTS, clips):
+        i = int(st * SR); vo[i:i + len(c)] += c[:n - i]
     a = music(T_NO + 0.1)[:int(T_NO * SR)]
     fo = int(0.04 * SR); a[-fo:] *= np.linspace(1, 0, fo)
     b = music(TOTAL - T_PLAN + 0.2)
-    out = np.zeros(n); out[:len(a)] += a * 0.9
-    i = int(T_PLAN * SR); out[i:] += b[:n - i] * 0.9
-    cues = [(0.0, boom(), 0.55), (T_PANEL - 0.1, sfx_whoosh(), 0.25)]
+    mus = np.zeros(n); mus[:len(a)] += a
+    i = int(T_PLAN * SR); mus[i:] += b[:n - i]
+    hop = 240
+    env = np.array([np.sqrt(np.mean(vo[j:j + hop] ** 2)) for j in range(0, n, hop)])
+    env = np.convolve(env, np.ones(15) / 15, "same"); env = np.clip(env / (np.percentile(env, 90) + 1e-9), 0, 1)
+    duck = 1 - 0.55 * np.repeat(env, hop)[:n]
+    out = vo * 1.1 + mus * 0.62 * duck
+    cues = [(0.0, boom(), 0.5), (T_PANEL - 0.1, sfx_whoosh(), 0.2)]
     for k in range(len(WISHES)):
-        cues += [(T_W0 + k * DW, ding(), 0.9), (T_W0 + k * DW, sfx_hit(), 0.35)]
-    cues += [(T_PULL - 0.1, sfx_whoosh(), 0.35), (T_PULL + 0.9, boom(), 0.8), (T_NO, scratch(), 0.9),
-             (T_PLAN, boom(), 0.8), (T_PLAN + 0.45, ding(), 0.6)]
+        cues += [(T_WISH[k], ding(), 0.6), (T_WISH[k], sfx_hit(), 0.25)]
+    cues += [(T_PULL - 0.1, sfx_whoosh(), 0.3), (T_TOP, boom(), 0.75), (T_NO, scratch(), 0.8),
+             (T_PLAN, boom(), 0.7), (T_SEND, sfx_whoosh(), 0.3)]
     for t, s_, g in cues:
         i = int(max(0, t) * SR); m = min(len(s_), n - i)
         if m > 0: out[i:i + m] += s_[:m] * g
