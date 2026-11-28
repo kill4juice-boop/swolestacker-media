@@ -18,18 +18,13 @@ curl -sSfL -o /home/claude/fonts/GreatVibes.ttf "$G/greatvibes/GreatVibes-Regula
 K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 curl -sSfL -o tts/kokoro.onnx "$K/kokoro-v1.0.onnx"
 curl -sSfL -o tts/voices.bin "$K/voices-v1.0.bin"
-python3 tts/tts.py bm_george en-gb /home/claude/tts/t '["Stop pulling with your arms.", "Thats why you cant do a pull-up.", "The real engine is your lats. The biggest muscles on your back.", "Step one. Pull your shoulder blades down first. Thats your lower traps.", "Step two. Drive your elbows to your hips. Now your lats and teres major take over.", "Follow for part two. Im breaking down push-ups next."]'
+python3 tts/tts.py bm_george en-gb /home/claude/tts/q '["Bet you cant name all six of these back muscles.", "Lats. They pull your arms down.", "Upper traps. They shrug your shoulders up.", "Rear delts. They pull your arms back.", "Lower traps. They pull your shoulder blades down.", "Teres major. The lats little helper.", "Infraspinatus. Part of your rotator cuff.", "Comment your score out of six. And follow for the next quiz."]'
 cd b3d
 mkdir -p frames
-export STYLE=gold DEF=atlas
-CAM=C bash fastrender.sh pull 1080 1920 0 25 | grep -E "^frame|Error"
-CAM=C bash fastrender.sh scap 1080 1920 0 17 | grep -E "^frame|Error"
-python3 mirror.py frames/C_*.jpg
-CAM=A bash fastrender.sh pull 720 1280 0 25 | grep -E "^frame|Error"
-CAM=A bash fastrender.sh scap 720 1280 0 17 | grep -E "^frame|Error"
-ls frames | wc -l
-python3 composite3.py audio
-for k in 0 1 2 3; do python3 composite3.py chunk $k 4 & done; wait
-ls tpart?.mp4 | sed "s/.*/file '&'/" > tparts.txt
-ffmpeg -y -loglevel error -f concat -safe 0 -i tparts.txt -i audio3.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart "$ROOT/videos/sw-pullup-trial-01.mp4"
-ffprobe -v error -show_entries format=duration -of csv=p=0 "$ROOT/videos/sw-pullup-trial-01.mp4"
+STYLE=gold DEF=atlas CAM=C DQ=FAST PREF=FAST BOUNCES=2 LTREE=0 DOF=0 SAMPLES=3 HALF=1 python3 quiz_scene.py -- quiz 1080 1920 | grep -E "^frame|Error"
+python3 mirror.py frames/Q_*.jpg
+python3 composite_quiz.py audio
+for k in 0 1 2 3; do python3 composite_quiz.py chunk $k 4 & done; wait
+ls qpart?.mp4 | sed "s/.*/file '&'/" > qparts.txt
+ffmpeg -y -loglevel error -f concat -safe 0 -i qparts.txt -i audioq.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart "$ROOT/videos/sw-back-quiz-01.mp4"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$ROOT/videos/sw-back-quiz-01.mp4"
