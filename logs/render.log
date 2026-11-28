@@ -1,7 +1,7 @@
 + sudo apt-get update -qq
 + sudo apt-get install -y -qq ffmpeg libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1
 Selecting previously unselected package libva2:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214389 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214066 files and directories currently installed.)
 Preparing to unpack .../00-libva2_2.23.0-1ubuntu1_amd64v3.deb ...
 Unpacking libva2:amd64 (2.23.0-1ubuntu1) ...
 Selecting previously unselected package libva-drm2:amd64.
@@ -410,20 +410,87 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 + K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 + curl -sSfL -o tts/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 + curl -sSfL -o tts/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-+ python3 tts/tts.py bm_george en-gb /home/claude/tts/q '["Bet you cant name all six of these back muscles.", "Lats. They pull your arms down.", "Upper traps. They shrug your shoulders up.", "Rear delts. They pull your arms back.", "Lower traps. They pull your shoulder blades down.", "Teres major. The lats little helper.", "Infraspinatus. Part of your rotator cuff.", "Comment your score out of six. And follow for the next quiz."]'
-[0;93m2026-11-28 05:00:19.614708125 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-0 2.97
-1 1.92
-2 2.41
-3 2.33
-4 2.86
-5 2.54
-6 2.92
-7 3.54
++ python3 tts/tts.py bm_george en-gb /home/claude/tts/m '["Quiz number two. This one is harder. Can you get five out of five?", "B. Your lats.", "A. Your upper traps.", "C. Your rear delts.", "B. Your lower traps.", "A. Teres major.", "Comment your score. Quiz three is the hardest yet. Follow so you dont miss it."]'
+0 4.03
+1 1.26
+2 1.45
+3 1.56
+4 1.6
+5 1.41
+6 4.69
++ python3 tts/tts.py bm_george en-gb /home/claude/tts/v3m '["Cant do a pull-up yet? Do these three moves first.", "One. Scap pulls. They wake up your lower traps.", "Two. Slow negatives. Lower for five seconds. This builds your lats.", "Three. Top holds. Keep your chin over the bar. Your lats and teres major lock you in.", "Save this, and follow. The full thirty day plan is in my bio."]'
+0 2.92
+1 2.84
+2 4.2
+3 5.03
+4 4.2
 + cd b3d
 + mkdir -p frames
++ export STYLE=gold DEF=atlas
 + STYLE=gold
 + DEF=atlas
++ CAM=C
++ bash fastrender.sh pull 1080 1920 0 25
++ grep -E '^frame|Error'
+/home/claude/b3d/scene3.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/claude/b3d/scene3.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
+/home/claude/b3d/scene3.py:331: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  W_ = bpy.data.worlds.new("w"); S.world = W_; W_.use_nodes = True
+00:13.249  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame C pull 0 3.1
+frame C pull 1 4.0
+frame C pull 2 4.0
+frame C pull 3 4.0
+frame C pull 4 4.0
+frame C pull 5 4.0
+frame C pull 6 4.0
+frame C pull 7 3.9
+frame C pull 8 3.9
+frame C pull 9 3.9
+frame C pull 10 3.9
+frame C pull 11 3.9
+frame C pull 12 3.9
+frame C pull 13 3.9
+frame C pull 14 3.9
+frame C pull 15 3.9
+frame C pull 16 3.9
+frame C pull 17 3.9
+frame C pull 18 3.9
+frame C pull 19 3.9
+frame C pull 20 3.9
+frame C pull 21 3.9
+frame C pull 22 3.9
+frame C pull 23 3.9
+frame C pull 24 3.9
++ CAM=C
++ bash fastrender.sh scap 1080 1920 0 17
++ grep -E '^frame|Error'
+/home/claude/b3d/scene3.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/claude/b3d/scene3.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
+/home/claude/b3d/scene3.py:331: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  W_ = bpy.data.worlds.new("w"); S.world = W_; W_.use_nodes = True
+00:12.815  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame C scap 0 3.0
+frame C scap 1 3.9
+frame C scap 2 3.9
+frame C scap 3 3.9
+frame C scap 4 3.9
+frame C scap 5 3.9
+frame C scap 6 3.9
+frame C scap 7 3.9
+frame C scap 8 3.9
+frame C scap 9 3.9
+frame C scap 10 3.9
+frame C scap 11 3.9
+frame C scap 12 3.9
+frame C scap 13 3.9
+frame C scap 14 3.9
+frame C scap 15 3.9
+frame C scap 16 3.9
 + CAM=C
 + DQ=FAST
 + PREF=FAST
@@ -440,70 +507,151 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
   M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
 /home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:338: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   bpy.ops.object.camera_add(location=(0.0, 1.85, 1.70)); lens = float(os.environ.get("CLENS", "50")); tgt = Vector((0.0, 0.2, 1.60))
-00:18.982  cycles           | WARNING CUEW initialization failed: Error opening the library
-frame Q idle 0 5.7
-frame Q lat 1 7.4
-frame Q lat 2 7.1
-frame Q lat 3 7.1
-frame Q lat 4 7.0
-frame Q lat 5 7.0
-frame Q lat 6 7.1
-frame Q lat 7 7.1
-frame Q lat 8 7.1
-frame Q traps 1 7.1
-frame Q traps 2 7.3
-frame Q traps 3 7.1
-frame Q traps 4 7.1
-frame Q traps 5 7.1
-frame Q traps 6 7.1
-frame Q traps 7 7.1
-frame Q traps 8 7.1
-frame Q delt 1 5.5
-frame Q delt 2 5.7
-frame Q delt 3 5.5
-frame Q delt 4 5.5
-frame Q delt 5 5.5
-frame Q delt 6 5.5
-frame Q delt 7 5.6
-frame Q delt 8 5.6
-frame Q lowtrap 1 7.1
-frame Q lowtrap 2 7.0
-frame Q lowtrap 3 7.0
-frame Q lowtrap 4 7.4
-frame Q lowtrap 5 7.0
-frame Q lowtrap 6 7.0
-frame Q lowtrap 7 7.1
-frame Q lowtrap 8 7.1
-frame Q teres 1 7.2
-frame Q teres 2 7.3
-frame Q teres 3 7.1
-frame Q teres 4 7.1
-frame Q teres 5 7.3
-frame Q teres 6 7.0
-frame Q teres 7 7.0
-frame Q teres 8 7.0
-frame Q infra 1 7.0
-frame Q infra 2 7.1
-frame Q infra 3 7.0
-frame Q infra 4 7.0
-frame Q infra 5 7.3
-frame Q infra 6 7.0
-frame Q infra 7 7.0
-frame Q infra 8 7.0
-+ python3 mirror.py frames/Q_delt_1.jpg frames/Q_delt_2.jpg frames/Q_delt_3.jpg frames/Q_delt_4.jpg frames/Q_delt_5.jpg frames/Q_delt_6.jpg frames/Q_delt_7.jpg frames/Q_delt_8.jpg frames/Q_idle_0.jpg frames/Q_infra_1.jpg frames/Q_infra_2.jpg frames/Q_infra_3.jpg frames/Q_infra_4.jpg frames/Q_infra_5.jpg frames/Q_infra_6.jpg frames/Q_infra_7.jpg frames/Q_infra_8.jpg frames/Q_lat_1.jpg frames/Q_lat_2.jpg frames/Q_lat_3.jpg frames/Q_lat_4.jpg frames/Q_lat_5.jpg frames/Q_lat_6.jpg frames/Q_lat_7.jpg frames/Q_lat_8.jpg frames/Q_lowtrap_1.jpg frames/Q_lowtrap_2.jpg frames/Q_lowtrap_3.jpg frames/Q_lowtrap_4.jpg frames/Q_lowtrap_5.jpg frames/Q_lowtrap_6.jpg frames/Q_lowtrap_7.jpg frames/Q_lowtrap_8.jpg frames/Q_teres_1.jpg frames/Q_teres_2.jpg frames/Q_teres_3.jpg frames/Q_teres_4.jpg frames/Q_teres_5.jpg frames/Q_teres_6.jpg frames/Q_teres_7.jpg frames/Q_teres_8.jpg frames/Q_traps_1.jpg frames/Q_traps_2.jpg frames/Q_traps_3.jpg frames/Q_traps_4.jpg frames/Q_traps_5.jpg frames/Q_traps_6.jpg frames/Q_traps_7.jpg frames/Q_traps_8.jpg
-+ python3 composite_quiz.py audio
-31.582666666666668 947
+00:13.268  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame Q idle 0 3.0
+frame Q lat 1 4.0
+frame Q lat 2 4.0
+frame Q lat 3 3.9
+frame Q lat 4 4.0
+frame Q lat 5 4.0
+frame Q lat 6 4.0
+frame Q lat 7 3.9
+frame Q lat 8 4.0
+frame Q traps 1 4.0
+frame Q traps 2 4.0
+frame Q traps 3 4.0
+frame Q traps 4 4.0
+frame Q traps 5 3.9
+frame Q traps 6 4.0
+frame Q traps 7 4.0
+frame Q traps 8 4.0
+frame Q delt 1 2.9
+frame Q delt 2 2.9
+frame Q delt 3 2.9
+frame Q delt 4 2.9
+frame Q delt 5 2.9
+frame Q delt 6 2.9
+frame Q delt 7 3.0
+frame Q delt 8 3.0
+frame Q lowtrap 1 4.0
+frame Q lowtrap 2 4.0
+frame Q lowtrap 3 4.0
+frame Q lowtrap 4 4.0
+frame Q lowtrap 5 4.0
+frame Q lowtrap 6 4.0
+frame Q lowtrap 7 4.0
+frame Q lowtrap 8 4.0
+frame Q teres 1 4.0
+frame Q teres 2 3.9
+frame Q teres 3 4.0
+frame Q teres 4 4.0
+frame Q teres 5 4.0
+frame Q teres 6 4.0
+frame Q teres 7 4.0
+frame Q teres 8 4.0
+frame Q infra 1 4.0
+frame Q infra 2 4.0
+frame Q infra 3 3.9
+frame Q infra 4 4.0
+frame Q infra 5 3.9
+frame Q infra 6 4.0
+frame Q infra 7 4.0
+frame Q infra 8 4.0
++ python3 mirror.py frames/C_pull_00.jpg frames/C_pull_01.jpg frames/C_pull_02.jpg frames/C_pull_03.jpg frames/C_pull_04.jpg frames/C_pull_05.jpg frames/C_pull_06.jpg frames/C_pull_07.jpg frames/C_pull_08.jpg frames/C_pull_09.jpg frames/C_pull_10.jpg frames/C_pull_11.jpg frames/C_pull_12.jpg frames/C_pull_13.jpg frames/C_pull_14.jpg frames/C_pull_15.jpg frames/C_pull_16.jpg frames/C_pull_17.jpg frames/C_pull_18.jpg frames/C_pull_19.jpg frames/C_pull_20.jpg frames/C_pull_21.jpg frames/C_pull_22.jpg frames/C_pull_23.jpg frames/C_pull_24.jpg frames/C_scap_00.jpg frames/C_scap_01.jpg frames/C_scap_02.jpg frames/C_scap_03.jpg frames/C_scap_04.jpg frames/C_scap_05.jpg frames/C_scap_06.jpg frames/C_scap_07.jpg frames/C_scap_08.jpg frames/C_scap_09.jpg frames/C_scap_10.jpg frames/C_scap_11.jpg frames/C_scap_12.jpg frames/C_scap_13.jpg frames/C_scap_14.jpg frames/C_scap_15.jpg frames/C_scap_16.jpg frames/Q_delt_1.jpg frames/Q_delt_2.jpg frames/Q_delt_3.jpg frames/Q_delt_4.jpg frames/Q_delt_5.jpg frames/Q_delt_6.jpg frames/Q_delt_7.jpg frames/Q_delt_8.jpg frames/Q_idle_0.jpg frames/Q_infra_1.jpg frames/Q_infra_2.jpg frames/Q_infra_3.jpg frames/Q_infra_4.jpg frames/Q_infra_5.jpg frames/Q_infra_6.jpg frames/Q_infra_7.jpg frames/Q_infra_8.jpg frames/Q_lat_1.jpg frames/Q_lat_2.jpg frames/Q_lat_3.jpg frames/Q_lat_4.jpg frames/Q_lat_5.jpg frames/Q_lat_6.jpg frames/Q_lat_7.jpg frames/Q_lat_8.jpg frames/Q_lowtrap_1.jpg frames/Q_lowtrap_2.jpg frames/Q_lowtrap_3.jpg frames/Q_lowtrap_4.jpg frames/Q_lowtrap_5.jpg frames/Q_lowtrap_6.jpg frames/Q_lowtrap_7.jpg frames/Q_lowtrap_8.jpg frames/Q_teres_1.jpg frames/Q_teres_2.jpg frames/Q_teres_3.jpg frames/Q_teres_4.jpg frames/Q_teres_5.jpg frames/Q_teres_6.jpg frames/Q_teres_7.jpg frames/Q_teres_8.jpg frames/Q_traps_1.jpg frames/Q_traps_2.jpg frames/Q_traps_3.jpg frames/Q_traps_4.jpg frames/Q_traps_5.jpg frames/Q_traps_6.jpg frames/Q_traps_7.jpg frames/Q_traps_8.jpg
++ CAM=A
++ bash fastrender.sh pull 720 1280 0 25
++ grep -E '^frame|Error'
+/home/claude/b3d/scene3.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/claude/b3d/scene3.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
+/home/claude/b3d/scene3.py:331: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  W_ = bpy.data.worlds.new("w"); S.world = W_; W_.use_nodes = True
+00:13.642  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame A pull 0 1.8
+frame A pull 1 2.9
+frame A pull 2 2.9
+frame A pull 3 2.9
+frame A pull 4 3.0
+frame A pull 5 2.9
+frame A pull 6 2.8
+frame A pull 7 2.9
+frame A pull 8 2.9
+frame A pull 9 2.8
+frame A pull 10 2.8
+frame A pull 11 2.9
+frame A pull 12 2.8
+frame A pull 13 2.9
+frame A pull 14 2.9
+frame A pull 15 2.9
+frame A pull 16 3.0
+frame A pull 17 3.0
+frame A pull 18 3.0
+frame A pull 19 3.0
+frame A pull 20 3.0
+frame A pull 21 2.9
+frame A pull 22 2.9
+frame A pull 23 2.9
+frame A pull 24 2.9
++ CAM=A
++ bash fastrender.sh scap 720 1280 0 17
++ grep -E '^frame|Error'
+/home/claude/b3d/scene3.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/claude/b3d/scene3.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
+/home/claude/b3d/scene3.py:331: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  W_ = bpy.data.worlds.new("w"); S.world = W_; W_.use_nodes = True
+00:13.708  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame A scap 0 1.8
+frame A scap 1 2.9
+frame A scap 2 2.9
+frame A scap 3 2.9
+frame A scap 4 2.9
+frame A scap 5 2.9
+frame A scap 6 2.9
+frame A scap 7 2.9
+frame A scap 8 2.9
+frame A scap 9 2.9
+frame A scap 10 2.9
+frame A scap 11 2.9
+frame A scap 12 2.9
+frame A scap 13 2.9
+frame A scap 14 3.0
+frame A scap 15 2.9
+frame A scap 16 2.9
++ ls frames
++ wc -l
+138
++ python3 composite_mc.py audio
+28.85000000000001 865
 + for k in 0 1 2 3
 + for k in 0 1 2 3
-+ python3 composite_quiz.py chunk 0 4
++ python3 composite_mc.py chunk 0 4
 + for k in 0 1 2 3
-+ python3 composite_quiz.py chunk 1 4
++ python3 composite_mc.py chunk 1 4
 + for k in 0 1 2 3
-+ python3 composite_quiz.py chunk 2 4
 + wait
-+ python3 composite_quiz.py chunk 3 4
-+ ls qpart0.mp4 qpart1.mp4 qpart2.mp4 qpart3.mp4
++ python3 composite_mc.py chunk 2 4
++ python3 composite_mc.py chunk 3 4
 + sed 's/.*/file '\''&'\''/'
-+ ffmpeg -y -loglevel error -f concat -safe 0 -i qparts.txt -i audioq.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-back-quiz-01.mp4
-+ ffprobe -v error -show_entries format=duration -of csv=p=0 /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-back-quiz-01.mp4
-31.566667
++ ls mpart0.mp4 mpart1.mp4 mpart2.mp4 mpart3.mp4
++ ffmpeg -y -loglevel error -f concat -safe 0 -i mparts.txt -i audiom.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-quiz2-01.mp4
++ python3 composite_moves.py audio
+21.45 643
++ for k in 0 1 2 3
++ for k in 0 1 2 3
++ python3 composite_moves.py chunk 0 4
++ for k in 0 1 2 3
++ for k in 0 1 2 3
++ python3 composite_moves.py chunk 1 4
++ python3 composite_moves.py chunk 2 4
++ wait
++ python3 composite_moves.py chunk 3 4
++ sed 's/.*/file '\''&'\''/'
++ ls vpart0.mp4 vpart1.mp4 vpart2.mp4 vpart3.mp4
++ ffmpeg -y -loglevel error -f concat -safe 0 -i vparts.txt -i audiov.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-3moves-01.mp4
++ ffprobe -v error -show_entries format=duration -of csv=p=0 /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-quiz2-01.mp4
+28.833333
++ ffprobe -v error -show_entries format=duration -of csv=p=0 /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-3moves-01.mp4
+21.433333
