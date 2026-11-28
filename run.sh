@@ -18,7 +18,7 @@ curl -sSfL -o /home/claude/fonts/GreatVibes.ttf "$G/greatvibes/GreatVibes-Regula
 K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 curl -sSfL -o tts/kokoro.onnx "$K/kokoro-v1.0.onnx"
 curl -sSfL -o tts/voices.bin "$K/voices-v1.0.bin"
-python3 tts/tts.py bm_george en-gb /home/claude/tts/v '["You cant do a pull-up because youre using the wrong muscles.", "Beginners yank with their arms. But the real engine is your lats, the biggest muscles on your back.", "Step one. Pull your shoulder blades down first. Thats your lower traps switching on.", "Step two. Drive your elbows down to your hips. Now your lats and teres major do the work.", "Save this for your next session. My full thirty day pull-up plan is in my bio."]'
+python3 tts/tts.py bm_george en-gb /home/claude/tts/t '["Stop pulling with your arms.", "Thats why you cant do a pull-up.", "The real engine is your lats. The biggest muscles on your back.", "Step one. Pull your shoulder blades down first. Thats your lower traps.", "Step two. Drive your elbows to your hips. Now your lats and teres major take over.", "Follow for part two. Im breaking down push-ups next."]'
 cd b3d
 mkdir -p frames
 export STYLE=gold DEF=atlas
@@ -28,8 +28,8 @@ python3 mirror.py frames/C_*.jpg
 CAM=A bash fastrender.sh pull 720 1280 0 25 | grep -E "^frame|Error"
 CAM=A bash fastrender.sh scap 720 1280 0 17 | grep -E "^frame|Error"
 ls frames | wc -l
-python3 composite.py audio
-for k in 0 1 2 3; do python3 composite.py chunk $k 4 & done; wait
-ls part?.mp4 | sed "s/.*/file '&'/" > parts.txt
-ffmpeg -y -loglevel error -f concat -safe 0 -i parts.txt -i audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart "$ROOT/videos/sw-pullup-muscles-01.mp4"
-ffprobe -v error -show_entries format=duration -of csv=p=0 "$ROOT/videos/sw-pullup-muscles-01.mp4"
+python3 composite3.py audio
+for k in 0 1 2 3; do python3 composite3.py chunk $k 4 & done; wait
+ls tpart?.mp4 | sed "s/.*/file '&'/" > tparts.txt
+ffmpeg -y -loglevel error -f concat -safe 0 -i tparts.txt -i audio3.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart "$ROOT/videos/sw-pullup-trial-01.mp4"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$ROOT/videos/sw-pullup-trial-01.mp4"
