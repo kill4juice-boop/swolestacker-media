@@ -410,82 +410,29 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 + K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 + curl -sSfL -o tts/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 + curl -sSfL -o tts/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
++ cat
+++ cat /tmp/kp.json
++ python3 tts/tts.py bm_george en-gb /home/claude/tts/kp '["Kipping pull-ups don'\''t count. Fight me.", "This is a strict pull-up. Slow, controlled, all lats.", "This is a kip. Your hips throw you up. Your lats just catch you.", "Kip fans say it builds conditioning.", "Strict fans say it'\''s just swinging.", "Team strict, or team kip? Comment below."]'
+[0;93m2026-11-29 15:20:06.750191709 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+0 2.47
+1 3.46
+2 3.65
+3 2.5
+4 2.05
+5 2.86
 + cd b3d
 + mkdir -p frames
-+ export STYLE=gold DEF=atlas
++ export STYLE=gold DEF=atlas CAM=K DQ=FAST PREF=FAST BOUNCES=2 LTREE=0 DOF=0 SAMPLES=3
 + STYLE=gold
 + DEF=atlas
-+ python3 composite_chat.py tts
-[0;93m2026-11-28 20:12:02.223088772 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-0 brain bm_george 1.45
-1 traps am_puck 0.66
-2 brain bm_george 1.57
-3 lats am_onyx 1.44
-4 low af_nicole 2.39
-5 teres bf_emma 1.67
-6 grip am_fenrir 1.06
-7 brain bm_george 0.73
-8 brain bm_george 1.94
-+ CAM=C
++ CAM=K
 + DQ=FAST
 + PREF=FAST
 + BOUNCES=2
 + LTREE=0
 + DOF=0
 + SAMPLES=3
-+ HALF=1
-+ QNAMES='idle lat traps lowtrap teres'
-+ python3 quiz_scene.py -- quiz 1080 1920
-+ grep -E '^frame|Error'
-/home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
-  m = bpy.data.materials.new(name); m.use_nodes = True
-/home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
-  M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
-/home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:338: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
-  bpy.ops.object.camera_add(location=(0.0, 1.85, 1.70)); lens = float(os.environ.get("CLENS", "50")); tgt = Vector((0.0, 0.2, 1.60))
-00:17.082  cycles           | WARNING CUEW initialization failed: Error opening the library
-frame Q idle 0 4.7
-frame Q lat 1 6.0
-frame Q lat 2 5.9
-frame Q lat 3 5.9
-frame Q lat 4 5.9
-frame Q lat 5 6.0
-frame Q lat 6 5.9
-frame Q lat 7 5.9
-frame Q lat 8 6.0
-frame Q traps 1 5.9
-frame Q traps 2 6.0
-frame Q traps 3 5.9
-frame Q traps 4 5.9
-frame Q traps 5 6.0
-frame Q traps 6 6.0
-frame Q traps 7 5.9
-frame Q traps 8 5.9
-frame Q lowtrap 1 5.9
-frame Q lowtrap 2 5.9
-frame Q lowtrap 3 6.0
-frame Q lowtrap 4 6.0
-frame Q lowtrap 5 5.9
-frame Q lowtrap 6 5.9
-frame Q lowtrap 7 5.9
-frame Q lowtrap 8 5.9
-frame Q teres 1 5.9
-frame Q teres 2 6.0
-frame Q teres 3 5.9
-frame Q teres 4 6.0
-frame Q teres 5 5.9
-frame Q teres 6 5.9
-frame Q teres 7 6.0
-frame Q teres 8 5.9
-+ python3 mirror.py frames/Q_idle_0.jpg frames/Q_lat_1.jpg frames/Q_lat_2.jpg frames/Q_lat_3.jpg frames/Q_lat_4.jpg frames/Q_lat_5.jpg frames/Q_lat_6.jpg frames/Q_lat_7.jpg frames/Q_lat_8.jpg frames/Q_lowtrap_1.jpg frames/Q_lowtrap_2.jpg frames/Q_lowtrap_3.jpg frames/Q_lowtrap_4.jpg frames/Q_lowtrap_5.jpg frames/Q_lowtrap_6.jpg frames/Q_lowtrap_7.jpg frames/Q_lowtrap_8.jpg frames/Q_teres_1.jpg frames/Q_teres_2.jpg frames/Q_teres_3.jpg frames/Q_teres_4.jpg frames/Q_teres_5.jpg frames/Q_teres_6.jpg frames/Q_teres_7.jpg frames/Q_teres_8.jpg frames/Q_traps_1.jpg frames/Q_traps_2.jpg frames/Q_traps_3.jpg frames/Q_traps_4.jpg frames/Q_traps_5.jpg frames/Q_traps_6.jpg frames/Q_traps_7.jpg frames/Q_traps_8.jpg
-+ CAM=A
-+ DQ=FAST
-+ PREF=FAST
-+ BOUNCES=2
-+ LTREE=0
-+ DOF=0
-+ SAMPLES=3
-+ python3 fall_scene.py -- fall 1080 1920 0 20
++ python3 kip_scene.py -- kip 1080 1920 0 30
 + grep -E '^frame|Error'
 /home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m = bpy.data.materials.new(name); m.use_nodes = True
@@ -493,43 +440,87 @@ frame Q teres 8 5.9
   M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
 /home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:334: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   CAM = os.environ.get("CAM", "A")
-00:17.375  cycles           | WARNING CUEW initialization failed: Error opening the library
-frame A fall 0 6.5
-frame A fall 1 6.4
-frame A fall 2 6.4
-frame A fall 3 6.3
-frame A fall 4 6.4
-frame A fall 5 6.3
-frame A fall 6 6.3
-frame A fall 7 6.3
-frame A fall 8 6.3
-frame A fall 9 6.3
-frame A fall 10 6.3
-frame A fall 11 6.2
-frame A fall 12 6.2
-frame A fall 13 6.3
-frame A fall 14 6.3
-frame A fall 15 6.2
-frame A fall 16 6.2
-frame A fall 17 6.1
-frame A fall 18 6.1
-frame A fall 19 6.0
+00:18.375  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame K kip 0 11.2
+frame K kip 1 11.1
+frame K kip 2 11.1
+frame K kip 3 11.1
+frame K kip 4 11.4
+frame K kip 5 11.1
+frame K kip 6 11.1
+frame K kip 7 11.1
+frame K kip 8 11.2
+frame K kip 9 11.2
+frame K kip 10 11.5
+frame K kip 11 11.2
+frame K kip 12 11.1
+frame K kip 13 11.2
+frame K kip 14 11.3
+frame K kip 15 11.6
+frame K kip 16 11.2
+frame K kip 17 11.1
+frame K kip 18 11.1
+frame K kip 19 11.1
+frame K kip 20 11.5
+frame K kip 21 11.2
+frame K kip 22 11.1
+frame K kip 23 11.1
+frame K kip 24 11.1
+frame K kip 25 11.1
+frame K kip 26 11.4
+frame K kip 27 11.1
+frame K kip 28 11.1
+frame K kip 29 11.1
++ python3 kip_scene.py -- pull 1080 1920 0 25
++ grep -E '^frame|Error'
+/home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  M_TORSO = bpy.data.materials.new("torso"); M_TORSO.use_nodes = True
+/home/runner/work/swolestacker-media/swolestacker-media/b3d/scene3.py:334: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  CAM = os.environ.get("CAM", "A")
+00:18.620  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame K pull 0 7.8
+frame K pull 1 11.0
+frame K pull 2 11.1
+frame K pull 3 11.1
+frame K pull 4 11.2
+frame K pull 5 11.4
+frame K pull 6 11.1
+frame K pull 7 11.1
+frame K pull 8 11.1
+frame K pull 9 11.1
+frame K pull 10 11.4
+frame K pull 11 11.1
+frame K pull 12 11.1
+frame K pull 13 11.1
+frame K pull 14 11.1
+frame K pull 15 11.2
+frame K pull 16 11.5
+frame K pull 17 11.1
+frame K pull 18 11.1
+frame K pull 19 11.1
+frame K pull 20 11.1
+frame K pull 21 11.4
+frame K pull 22 11.1
+frame K pull 23 11.1
+frame K pull 24 11.1
 + ls frames
 + wc -l
-54
-+ python3 composite_chat.py audio
-17.31 519 [0.25, 1.82, 2.64, 5.1, 6.69, 9.21, 11.06, 12.19, 14.81] type 4.3 wide 11.0 left 13.23 thud 13.81 end 14.61
+56
++ python3 composite_kip.py audio
+19.53 586 [0.1, 2.87, 6.58, 10.58, 13.22, 15.57] strict 2.77 kip 6.48 split 10.46 end 15.47
 + for k in 0 1 2 3
 + for k in 0 1 2 3
-+ python3 composite_chat.py chunk 0 4
++ python3 composite_kip.py chunk 0 4
 + for k in 0 1 2 3
++ python3 composite_kip.py chunk 1 4
 + for k in 0 1 2 3
-+ python3 composite_chat.py chunk 1 4
 + wait
-+ python3 composite_chat.py chunk 2 4
-+ python3 composite_chat.py chunk 3 4
-+ ls cpart0.mp4 cpart1.mp4 cpart2.mp4 cpart3.mp4
++ python3 composite_kip.py chunk 3 4
++ python3 composite_kip.py chunk 2 4
++ ls kpart0.mp4 kpart1.mp4 kpart2.mp4 kpart3.mp4
 + sed 's/.*/file '\''&'\''/'
-+ ffmpeg -y -loglevel error -f concat -safe 0 -i cparts.txt -i audioc.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-muscle-group-chat-01.mp4
-+ ffprobe -v error -show_entries format=duration -of csv=p=0 /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-muscle-group-chat-01.mp4
-17.300000
++ ffmpeg -y -loglevel error -f concat -safe 0 -i kparts.txt -i audiok.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-kipping-debate-01.mp4
++ ffprobe -v error -show_entries format=duration -of csv=p=0 /home/runner/work/swolestacker-media/swolestacker-media/videos/sw-kipping-debate-01.mp4
+19.530998
